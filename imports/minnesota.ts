@@ -487,10 +487,10 @@ let Config: FormGeneratorConfig = {
         document.querySelector('.dl1')?.addEventListener('click', () => {
             window.open('/NAM102_Application_for_Name_Change.pdf', '_blank');
         });
-        document.querySelector('.dl1')?.addEventListener('click', () => {
+        document.querySelector('.dl2')?.addEventListener('click', () => {
             window.open('/NAM103_Criminal_History_Check_Release.pdf', '_blank');
         });
-        document.querySelector('.dl1')?.addEventListener('click', () => {
+        document.querySelector('.dl3')?.addEventListener('click', () => {
             window.open('/NAM107_Proposed_Order_Granting_Name_Change.pdf', '_blank');
         });
 
