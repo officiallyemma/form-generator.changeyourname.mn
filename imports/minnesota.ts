@@ -59,15 +59,15 @@ let Config: FormGeneratorConfig = {
                     <p>
                     <strong>Prefer to fill out the forms manually?</strong>
                     <br><br>
-                    <md-outlined-button onclick="window.open('/NAM102_Application_for_Name_Change.pdf', '_blank')">
+                    <md-outlined-button class="dl1">
                       <span class="material-symbols-outlined" slot="icon">download</span>
                       Download Interactive NAM102 PDF
                     </md-outlined-button>
-                    <md-outlined-button onclick="window.open('/NAM103_Criminal_History_Check_Release.pdf', '_blank')">
+                    <md-outlined-button class="dl2">
                       <span class="material-symbols-outlined" slot="icon">download</span>
                       Download Interactive NAM103 PDF
                     </md-outlined-button>
-                    <md-outlined-button onclick="window.open('/NAM107_Proposed_Order_Granting_Name_Change.pdf', '_blank')">
+                    <md-outlined-button class="dl3">
                       <span class="material-symbols-outlined" slot="icon">download</span>
                       Download Interactive NAM107 PDF
                     </md-outlined-button>
@@ -471,6 +471,30 @@ let Config: FormGeneratorConfig = {
         },
     ],
     onload: () => {
+        // <md-outlined-button class="dl1" onclick="window.open('/NAM102_Application_for_Name_Change.pdf', '_blank')">
+        //   <span class="material-symbols-outlined" slot="icon">download</span>
+        //   Download Interactive NAM102 PDF
+        // </md-outlined-button>
+        // <md-outlined-button class="dl2" onclick="window.open('/NAM103_Criminal_History_Check_Release.pdf', '_blank')">
+        //   <span class="material-symbols-outlined" slot="icon">download</span>
+        //   Download Interactive NAM103 PDF
+        // </md-outlined-button>
+        // <md-outlined-button class="dl3" onclick="window.open('/NAM107_Proposed_Order_Granting_Name_Change.pdf', '_blank')">
+        //   <span class="material-symbols-outlined" slot="icon">download</span>
+        //   Download Interactive NAM107 PDF
+        // </md-outlined-button>
+
+        document.querySelector('.dl1')?.addEventListener('click', () => {
+            window.open('/NAM102_Application_for_Name_Change.pdf', '_blank');
+        });
+        document.querySelector('.dl1')?.addEventListener('click', () => {
+            window.open('/NAM103_Criminal_History_Check_Release.pdf', '_blank');
+        });
+        document.querySelector('.dl1')?.addEventListener('click', () => {
+            window.open('/NAM107_Proposed_Order_Granting_Name_Change.pdf', '_blank');
+        });
+
+
         (document.querySelector('#state') as HTMLInputElement).value = "Minnesota";
         (document.querySelector('#state') as HTMLInputElement).disabled = true;
 
