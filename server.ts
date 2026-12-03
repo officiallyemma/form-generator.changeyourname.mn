@@ -1,6 +1,7 @@
-import * as express from 'express';
+import express from 'express';
 import * as fs from 'fs';
 import * as path from 'path';
+import cors from 'cors';
 
 let counter = -1;
 const COUNTER_FILE = path.resolve(process.env.HOME ?? '.' + '/.local/share/form-generator', 'counter.txt');
@@ -40,7 +41,8 @@ try {
 const app = express();
 
 
-app.get('/counter', (req, res) => {
+app.get('/counter', cors(), (req, res) => {
+
     res.send(String(counter));
 });
 
