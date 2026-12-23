@@ -527,6 +527,9 @@ a:visited {
     padding: 16px;
     margin: 16px 0;
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
 }
 
 .form-item h4 {

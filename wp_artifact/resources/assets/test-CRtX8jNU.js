@@ -1,4 +1,4 @@
-import{d as s,r as l}from"./index-DsDzSk_d.js";function o(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1],r[2],r[0]].join("-"):e}var t=new Date(e),a=""+(t.getMonth()+1),n=""+t.getDate(),i=t.getFullYear();return a.length<2&&(a="0"+a),n.length<2&&(n="0"+n),[a,n,i].join("-")}let d={name:"test-form-generator",version:"0.0.0",form:[{type:"comment",html:`
+import{d as s,r as l}from"./index-BAChZmuZ.js";function o(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1],r[2],r[0]].join("-"):e}var t=new Date(e),a=""+(t.getMonth()+1),n=""+t.getDate(),i=t.getFullYear();return a.length<2&&(a="0"+a),n.length<2&&(n="0"+n),[a,n,i].join("-")}let d={name:"test-form-generator",version:"0.0.0",form:[{type:"comment",html:`
             <div class="card header-card">
                 <h1>Test Form Generator Config</h1>
                 <p class="body-text">
