@@ -21,25 +21,39 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                 </div>
 
                 <div class="sub-card sub-card--info">
-                    <p>
-                    <strong>Prefer to fill out the forms manually?</strong>
-                    <br><br>
-                    <md-outlined-button class="dl1">
-                      <span class="material-symbols-outlined" slot="icon">download</span>
-                      Download Interactive NAM102 PDF
-                    </md-outlined-button>
-                    <md-outlined-button class="dl2">
-                      <span class="material-symbols-outlined" slot="icon">download</span>
-                      Download Interactive NAM103 PDF
-                    </md-outlined-button>
-                    <md-outlined-button class="dl3">
-                      <span class="material-symbols-outlined" slot="icon">download</span>
-                      Download Interactive NAM107 PDF
-                    </md-outlined-button>
+                <strong>Prefer to fill out the forms manually?</strong>
 
-                    <p>Otherwise, continue to the automatic form generator below:</p>
 
-            </div>
+                <div class="forms-list">
+                  <div class="form-item">
+                    <h4>1. NAM102 - Application for Name Change</h4>
+                    <p>The main application for the name change process.</p>
+                    <md-outlined-button class="dl1" value="" has-icon="">
+                      <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+                      Download NAM102
+                    </md-outlined-button>
+                  </div>
+                  <div class="form-item">
+                    <h4>2. NAM103 - Criminal History Check Release</h4>
+                    <p>A release that allows the Bureau of Criminal Apprehension to perform a background check.</p>
+                    <md-outlined-button class="dl2" value="" has-icon="">
+                      <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+                      Download NAM103
+                    </md-outlined-button>
+                  </div>
+                  <div class="form-item">
+                    <h4>3. NAM107 - Proposed Order Granting Name Change</h4>
+                    <p>The order that will eventually be signed by the judge.</p>
+                    <md-outlined-button class="dl3" value="" has-icon="">
+                      <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+                      Download NAM107
+                    </md-outlined-button>
+                  </div>
+                </div>
+
+                <p>Otherwise, continue to the automatic form generator below:</p>
+
+            
 `},{type:"section",headerText:"1. Current Legal Name",headerIcon:"person",fields:[{id:"currentFirstName",label:"Current Legal First Name",supportingText:"As shown on official documents",type:"text"},{id:"currentMiddleName",label:"Current Legal Middle Name",supportingText:"Leave blank if none",type:"text"},{id:"currentLastName",label:"Current Legal Last Name",supportingText:"As shown on official documents",type:"text"},{id:"dateOfBirth",label:"Date of Birth",type:"date",supportingText:""},{id:"race",label:"Race",supportingText:"Race for NAM103",type:"text"}]},{type:"section",headerText:"2. New Legal Name",headerIcon:"badge",fields:[{id:"newFirstName",label:"New First Name",supportingText:"Your chosen first name",type:"text"},{id:"newMiddleName",label:"New Middle Name",supportingText:"Leave blank if none",type:"text"},{id:"newLastName",label:"New Last Name",supportingText:"Your chosen last name",type:"text"}]},{type:"section",headerText:"3. Sex/Gender Information",headerIcon:"wc",fields:[{id:"sexOnBirthRecords",label:"Assigned Sex at Birth",supportingText:"Your sex as it appears on your birth certificate now",type:"select",options:[{value:"female",label:"Female"},{value:"male",label:"Male"},{value:"NA",label:"Not Listed"}]},{id:"newSex",label:"Amended Sex on Birth Records",supportingText:"Your sex as you want it on your birth certificate",type:"select",options:[{value:"female",label:"Female"},{value:"male",label:"Male"},{value:"X",label:"X"}]}]},{type:"section",headerText:"4. Contact Information",headerIcon:"contact_mail",fields:[{id:"address",label:"Street Address",supportingText:"Include apartment/unit number",type:"text"},{id:"city",label:"City",type:"text",value:"",supportingText:""},{id:"state",label:"State",type:"text",value:"Minnesota",supportingText:""},{id:"zip",label:"ZIP Code",type:"text",value:"",supportingText:""},{id:"county",label:"County",supportingText:"e.g. Hennepin, Ramsey, Dakota",type:"text"},{id:"phone",label:"Phone Number",supportingText:"Include area code",type:"tel"},{id:"email",label:"Email Address",supportingText:"Court will use this for updates",type:"email"}]},{type:"comment",html:`
 
                 <div class="card">
@@ -50,13 +64,12 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                             <u>You</u> are responsible for checking the validity of the information in these forms prior to submitting to the courts.
                             <b>I am not a lawyer, and the software I wrote definitely isn't one either.</b>
                             This website is just a tool to help you fill out and download the forms, and is not a substitute for legal advice or official resources. 
-                            You will need to submit these forms to the government in order to apply for a name change.
-                            This tool offers no guarantees that any generated form is accurate, fit for any purpose, or will be accepted by the court.
-                            Always double-check your forms and consult with a lawyer if you have any questions or concerns.
                         </p>
+
                         <p>
-                            By using this tool, you agree that the creator of this website is not liable for any consequences arising from your use of the generated documents.
+                            I won't collect or sell your data (I literally don't even know how) and you won't sue me. Sign and press the download buttons below to continue.
                         </p>
+
 
                     </div>
                 </div>
