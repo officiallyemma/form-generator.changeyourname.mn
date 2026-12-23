@@ -519,6 +519,7 @@ a:visited {
     margin: 20px 0;
     display: flex;
     gap: 10px;
+    flex-wrap: wrap-reverse;
 }
 
 .form-item {
