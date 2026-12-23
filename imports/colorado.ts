@@ -46,10 +46,10 @@ let Config: FormGeneratorConfig = {
                 </p>
 
 
-                <div class="sub-card sub-card--info" style="padding: 10px;">
+                   <div class="sub-card sub-card--info">
                     <p>
                     <strong>Security Notice:</strong>
-                    Everything runs locally in your browser, meaning your data doesn't get sent anywhere. This app is
+                    All data is processed in your browser, meaning none of your data gets sent anywhere. This app is
                     <a href="https://github.com/officiallyemma/form-generator.changeyourname.mn" target="_blank" rel="noopener">open source</a>.
                     </p>
                 </div>

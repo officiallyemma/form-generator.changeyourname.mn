@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const pdf_lib_1 = require("pdf-lib");
 // import.meta.glob('./plugins/**/*.js')
+const ConfettiSpecialEvent_1 = require("./ConfettiSpecialEvent");
 async function load() {
     // if (window.location.pathname.split('/').length > 3) {
     //     alert('Invalid URL. Please check the URL and try again. Defaulting to Minnesota')
@@ -128,6 +129,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         `);
         Config.documents.forEach(doc => {
             document.getElementById(`submit-${doc.name}`)?.addEventListener('click', async () => {
+                if (ConfettiSpecialEvent_1.confettiSpecialEvent)
+                    (0, ConfettiSpecialEvent_1.confettiSpecialEvent)();
                 const data = {};
                 document.querySelectorAll(`#materialForm [serialize]`).forEach((input) => {
                     data[input.id] = input.value;

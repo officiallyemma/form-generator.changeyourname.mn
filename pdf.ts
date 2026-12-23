@@ -2,7 +2,7 @@
 import { PDFDocument } from 'pdf-lib';
 import { FormGeneratorConfig } from './Config';
 // import.meta.glob('./plugins/**/*.js')
-
+import { confettiSpecialEvent } from './ConfettiSpecialEvent';
 
 async function load() {
     // if (window.location.pathname.split('/').length > 3) {
@@ -30,10 +30,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
     // ACCESSIBILITY WIDGET
-    function loadSiennaScript(): Promise<void> {
+    function loadSiennaScript(): Promise<boolean> {
         return new Promise((resolve, reject) => {
             if (document.querySelector('script[src="sienna.min.js"]')) {
-                resolve();
+                resolve(false);
                 return;
             }
 
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             script.defer = true;
             script.async = true;
 
-            script.addEventListener('load', () => resolve());
+            script.addEventListener('load', () => resolve(true));
             script.addEventListener('error', () => reject(new Error('Failed to load script')));
 
             document.head.appendChild(script);
@@ -52,12 +52,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     const accessibilityButton = document.querySelector('#accessibility') as HTMLElement;
     if (accessibilityButton) {
         accessibilityButton.addEventListener('click', (): void => {
-            loadSiennaScript().then(() => {
-                setTimeout(() => {
-                    (document.querySelector('.asw-widget a') as HTMLElement)?.click();
+            loadSiennaScript().then((didLoad: boolean) => {
+                // setTimeout(() => {
+                (document.querySelector('.asw-widget') as HTMLElement).style.display = 'block';
+                (document.querySelector('.asw-widget a') as HTMLElement)?.click();
+
+                if (didLoad) {
+                    let settings = JSON.parse(localStorage.getItem('asw-user-settings') ?? '{ "states": {} }')
+                    if (settings.states['contrast'] !== 'monochrome') {
+                        (document.querySelector('button.asw-btn[data-key="monochrome"]') as HTMLElement)?.click();
+                    }
+                    if (!settings.states['stop-animations']) {
+                        (document.querySelector('button.asw-btn[data-key="stop-animations"]') as HTMLElement)?.click();
+                    }
+                } else {
                     (document.querySelector('button.asw-btn[data-key="monochrome"]') as HTMLElement)?.click();
                     (document.querySelector('button.asw-btn[data-key="stop-animations"]') as HTMLElement)?.click();
-                }, 500)
+                }
+
+                //     (document.querySelector('button.asw-btn[data-key="monochrome"]') as HTMLElement)?.click();
+                //     (document.querySelector('button.asw-btn[data-key="stop-animations"]') as HTMLElement)?.click();
+                // }, 1500)
             });
         });
     }
@@ -79,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             // render form sections
             let html = `
-                <div class="card guide-section">
+                <div class="card guide-section id-${section.headerIcon}">
                     <div class="section-header">
                         <span class="material-symbols-outlined section-icon">${section.headerIcon}</span>
                         <h2>${section.headerText}</h2>
@@ -141,7 +156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
     </div>
     <div class= "sub-card counter-card">
-    <p>${await getCounter()} forms generated since 2025 </p>
+    <p>${await getCounter()} forms generated since 2025</p>
     </div>
 
     </div>
@@ -150,6 +165,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         Config.documents.forEach(doc => {
             document.getElementById(`submit-${doc.name}`)?.addEventListener('click', async () => {
+                if (confettiSpecialEvent) confettiSpecialEvent();
                 const data: { [key: string]: any } = {};
 
                 document.querySelectorAll(`#materialForm [serialize]`).forEach((input: Element) => {

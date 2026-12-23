@@ -101,7 +101,7 @@ body {
     font-family: 'Atkinson Hyperlegible Soft', 'Roboto', sans-serif;
     margin: 0;
     padding: 0;
-    background: linear-gradient(270deg, #ff8fa3, #f582e5, #c084fc, #5eead4, #86efac, #fef08a);
+    background: #adf0ae;
     background-size: 600% 600%;
     animation: rainbowFlow 60s ease infinite;
     color: var(--md-sys-color-on-background);
@@ -505,4 +505,38 @@ a:visited {
 
 .asw-container .asw-widget {
     display: none;
+}
+
+
+.extra-info {
+    font-size: 1rem;
+    color: var(--md-sys-color-primary);
+    cursor: pointer;
+}
+
+
+.forms-list {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.form-item {
+    background-color: var(--md-sys-color-surface-container-low);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    flex: 1;
+}
+
+.form-item h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--md-sys-color-primary);
+}
+
+.form-item p {
+    margin: 8px 0 16px 0;
+    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface-variant);
 }

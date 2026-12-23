@@ -50,31 +50,45 @@ let Config: FormGeneratorConfig = {
                 <div class="sub-card sub-card--info">
                     <p>
                     <strong>Security Notice:</strong>
-                    Everything runs locally in your browser, meaning your data doesn't get sent anywhere. This app is
+                    All data is processed in your browser, meaning none of your data gets sent anywhere. This app is
                     <a href="https://github.com/officiallyemma/form-generator.changeyourname.mn" target="_blank" rel="noopener">open source</a>.
                     </p>
                 </div>
 
                 <div class="sub-card sub-card--info">
-                    <p>
-                    <strong>Prefer to fill out the forms manually?</strong>
-                    <br><br>
-                    <md-outlined-button class="dl1">
-                      <span class="material-symbols-outlined" slot="icon">download</span>
-                      Download Interactive NAM102 PDF
-                    </md-outlined-button>
-                    <md-outlined-button class="dl2">
-                      <span class="material-symbols-outlined" slot="icon">download</span>
-                      Download Interactive NAM103 PDF
-                    </md-outlined-button>
-                    <md-outlined-button class="dl3">
-                      <span class="material-symbols-outlined" slot="icon">download</span>
-                      Download Interactive NAM107 PDF
-                    </md-outlined-button>
+                <strong>Prefer to fill out the forms manually?</strong>
 
-                    <p>Otherwise, continue to the automatic form generator below:</p>
 
-            </div>
+                <div class="forms-list">
+                  <div class="form-item">
+                    <h4>1. NAM102 - Application for Name Change</h4>
+                    <p>The main application for the name change process.</p>
+                    <md-outlined-button class="dl1" value="" has-icon="">
+                      <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+                      Download NAM102
+                    </md-outlined-button>
+                  </div>
+                  <div class="form-item">
+                    <h4>2. NAM103 - Criminal History Check Release</h4>
+                    <p>A release that allows the Bureau of Criminal Apprehension to perform a background check.</p>
+                    <md-outlined-button class="dl2" value="" has-icon="">
+                      <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+                      Download NAM103
+                    </md-outlined-button>
+                  </div>
+                  <div class="form-item">
+                    <h4>3. NAM107 - Proposed Order Granting Name Change</h4>
+                    <p>The order that will eventually be signed by the judge.</p>
+                    <md-outlined-button class="dl3" value="" has-icon="">
+                      <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+                      Download NAM107
+                    </md-outlined-button>
+                  </div>
+                </div>
+
+                <p>Otherwise, continue to the automatic form generator below:</p>
+
+            
 `,
         },
         {
@@ -232,13 +246,12 @@ let Config: FormGeneratorConfig = {
                             <u>You</u> are responsible for checking the validity of the information in these forms prior to submitting to the courts.
                             <b>I am not a lawyer, and the software I wrote definitely isn't one either.</b>
                             This website is just a tool to help you fill out and download the forms, and is not a substitute for legal advice or official resources. 
-                            You will need to submit these forms to the government in order to apply for a name change.
-                            This tool offers no guarantees that any generated form is accurate, fit for any purpose, or will be accepted by the court.
-                            Always double-check your forms and consult with a lawyer if you have any questions or concerns.
                         </p>
+
                         <p>
-                            By using this tool, you agree that the creator of this website is not liable for any consequences arising from your use of the generated documents.
+                            I won't collect or sell your data (I literally don't even know how) and you won't sue me. Sign and press the download buttons below to continue.
                         </p>
+
 
                     </div>
                 </div>
@@ -471,19 +484,7 @@ let Config: FormGeneratorConfig = {
         },
     ],
     onload: () => {
-        // <md-outlined-button class="dl1" onclick="window.open('/NAM102_Application_for_Name_Change.pdf', '_blank')">
-        //   <span class="material-symbols-outlined" slot="icon">download</span>
-        //   Download Interactive NAM102 PDF
-        // </md-outlined-button>
-        // <md-outlined-button class="dl2" onclick="window.open('/NAM103_Criminal_History_Check_Release.pdf', '_blank')">
-        //   <span class="material-symbols-outlined" slot="icon">download</span>
-        //   Download Interactive NAM103 PDF
-        // </md-outlined-button>
-        // <md-outlined-button class="dl3" onclick="window.open('/NAM107_Proposed_Order_Granting_Name_Change.pdf', '_blank')">
-        //   <span class="material-symbols-outlined" slot="icon">download</span>
-        //   Download Interactive NAM107 PDF
-        // </md-outlined-button>
-
+        // interactive pdfs with text boxes
         document.querySelector('.dl1')?.addEventListener('click', () => {
             window.open('/NAM102_Application_for_Name_Change.pdf', '_blank');
         });
@@ -495,9 +496,11 @@ let Config: FormGeneratorConfig = {
         });
 
 
+        // you must be in minnesota
         (document.querySelector('#state') as HTMLInputElement).value = "Minnesota";
         (document.querySelector('#state') as HTMLInputElement).disabled = true;
 
+        // a popup for our intersex pals
         document.querySelectorAll("#sexOnBirthRecords, #newSex").forEach((el: Element) =>
             (el as HTMLInputElement).addEventListener("change", (e: Event) => {
                 const sexOnBirthRecords = document.getElementById("sexOnBirthRecords") as HTMLInputElement;
@@ -526,6 +529,23 @@ let Config: FormGeneratorConfig = {
                 }
             }),
         );
+
+
+        let nameHeader = document.querySelector('.id-person .section-header')
+        nameHeader?.insertAdjacentHTML('beforeend', '<span class="material-symbols-outlined extra-info">info</span>')
+        let nameInfoButton = document.querySelector('.id-person .section-header .extra-info')
+        nameInfoButton?.addEventListener('click', () => {
+            nameHeader?.insertAdjacentHTML('afterend', `
+            <div class="sub-card sub-card--info">
+                <p>
+                While I recognize the validity of name formats other than FIRST, MIDDLE, LAST-- the Minnesota government (from what I can tell) basically expects this as a rule. Seek legal council or speak with the judge's chambers if your new name or your deadname cannot be broken into FIRST, MIDDLE, LAST format.
+                </p>
+            </div>
+
+            `);
+
+        }, { once: true });
+
     },
     onGenerate: (doc: PDFDocument) => {
         // form.getFields().forEach((field) => {
