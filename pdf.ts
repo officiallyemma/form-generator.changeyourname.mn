@@ -23,6 +23,13 @@ async function load() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    // Initial check
+    setTimeout(updateScrollScrim, 500);
+
+    // Listen for scroll events
+    window.addEventListener('scroll', updateScrollScrim);
+    window.addEventListener('resize', updateScrollScrim);
+
     // hide back btn on embedded pages
     if (window.self !== window.top) {
         (document.querySelector('.app-bar-section a.back-button') as HTMLAnchorElement).style.display = 'none';
@@ -244,4 +251,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function isMobile() {
     return /Mobi|Android/i.test(navigator.userAgent) || window.matchMedia("(max-width: 768px)").matches;
+}
+
+// SCROLL INDICATOR SCRIM
+const scrollScrim = document.getElementById('scrollScrim') as HTMLElement;
+
+function updateScrollScrim(): void {
+    if (!scrollScrim) return;
+
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+
+    // Hide scrim if user has scrolled down or if near bottom of page
+    const scrollThreshold = 100; // Hide after scrolling 100px
+    const nearBottom = (scrollTop + windowHeight) >= (documentHeight - 200);
+
+    if (scrollTop > scrollThreshold || nearBottom) {
+        scrollScrim.classList.add('hidden');
+        document.querySelector('.headline-container p')?.classList.add('hidden');
+    } else {
+        scrollScrim.classList.remove('hidden');
+        document.querySelector('.headline-container p')?.classList.remove('hidden');
+    }
 }

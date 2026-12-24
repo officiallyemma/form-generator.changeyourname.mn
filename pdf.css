@@ -544,3 +544,21 @@ a:visited {
     font-size: 0.9rem;
     color: var(--md-sys-color-on-surface-variant);
 }
+
+/* Scroll Indicator Scrim */
+.scroll-indicator-scrim {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to top, rgb(0 0 0 / 75%) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.scroll-indicator-scrim.hidden {
+    opacity: 0;
+}

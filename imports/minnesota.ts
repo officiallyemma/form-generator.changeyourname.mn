@@ -56,7 +56,7 @@ let Config: FormGeneratorConfig = {
                 </div>
 
                 <div class="sub-card sub-card--info">
-                <strong>Prefer to fill out the forms manually?</strong>
+                <h3>Prefer to fill out the forms manually?</h3>
 
 
                 <div class="forms-list">
@@ -65,7 +65,7 @@ let Config: FormGeneratorConfig = {
                     <p>The main application for the name change process.</p>
                     <md-outlined-button class="dl1" value="" has-icon="">
                       <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
-                      Download NAM102
+                      Manual NAM102 PDF
                     </md-outlined-button>
                   </div>
                   <div class="form-item">
@@ -73,7 +73,7 @@ let Config: FormGeneratorConfig = {
                     <p>A release that allows the Bureau of Criminal Apprehension to perform a background check.</p>
                     <md-outlined-button class="dl2" value="" has-icon="">
                       <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
-                      Download NAM103
+                      Manual NAM103 PDF
                     </md-outlined-button>
                   </div>
                   <div class="form-item">
@@ -81,14 +81,13 @@ let Config: FormGeneratorConfig = {
                     <p>The order that will eventually be signed by the judge.</p>
                     <md-outlined-button class="dl3" value="" has-icon="">
                       <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
-                      Download NAM107
+                      Manual NAM107 PDF
                     </md-outlined-button>
                   </div>
                 </div>
 
-                <p>Otherwise, continue to the automatic form generator below:</p>
+                <p>otherwise, scroll down to the automatic form generator below:<p>
 
-            
 `,
         },
         {
@@ -249,7 +248,7 @@ let Config: FormGeneratorConfig = {
                         </p>
 
                         <p>
-                            I won't collect or sell your data (I literally don't even know how) and you won't sue me. Sign and press the download buttons below to continue.
+                            I promise I won't collect or sell your data (I literally don't even know how) and you promise you won't sue me. Sign and press the download buttons below to continue.
                         </p>
 
 

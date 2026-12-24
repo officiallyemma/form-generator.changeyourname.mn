@@ -21,7 +21,7 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                 </div>
 
                 <div class="sub-card sub-card--info">
-                <strong>Prefer to fill out the forms manually?</strong>
+                <h3>Prefer to fill out the forms manually?</h3>
 
 
                 <div class="forms-list">
@@ -30,7 +30,7 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                     <p>The main application for the name change process.</p>
                     <md-outlined-button class="dl1" value="" has-icon="">
                       <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
-                      Download NAM102
+                      Manual NAM102 PDF
                     </md-outlined-button>
                   </div>
                   <div class="form-item">
@@ -38,7 +38,7 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                     <p>A release that allows the Bureau of Criminal Apprehension to perform a background check.</p>
                     <md-outlined-button class="dl2" value="" has-icon="">
                       <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
-                      Download NAM103
+                      Manual NAM103 PDF
                     </md-outlined-button>
                   </div>
                   <div class="form-item">
@@ -46,14 +46,13 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                     <p>The order that will eventually be signed by the judge.</p>
                     <md-outlined-button class="dl3" value="" has-icon="">
                       <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
-                      Download NAM107
+                      Manual NAM107 PDF
                     </md-outlined-button>
                   </div>
                 </div>
 
-                <p>Otherwise, continue to the automatic form generator below:</p>
+                <p>otherwise, scroll down to the automatic form generator below:<p>
 
-            
 `},{type:"section",headerText:"1. Current Legal Name",headerIcon:"person",fields:[{id:"currentFirstName",label:"Current Legal First Name",supportingText:"As shown on official documents",type:"text"},{id:"currentMiddleName",label:"Current Legal Middle Name",supportingText:"Leave blank if none",type:"text"},{id:"currentLastName",label:"Current Legal Last Name",supportingText:"As shown on official documents",type:"text"},{id:"dateOfBirth",label:"Date of Birth",type:"date",supportingText:""},{id:"race",label:"Race",supportingText:"Race for NAM103",type:"text"}]},{type:"section",headerText:"2. New Legal Name",headerIcon:"badge",fields:[{id:"newFirstName",label:"New First Name",supportingText:"Your chosen first name",type:"text"},{id:"newMiddleName",label:"New Middle Name",supportingText:"Leave blank if none",type:"text"},{id:"newLastName",label:"New Last Name",supportingText:"Your chosen last name",type:"text"}]},{type:"section",headerText:"3. Sex/Gender Information",headerIcon:"wc",fields:[{id:"sexOnBirthRecords",label:"Assigned Sex at Birth",supportingText:"Your sex as it appears on your birth certificate now",type:"select",options:[{value:"female",label:"Female"},{value:"male",label:"Male"},{value:"NA",label:"Not Listed"}]},{id:"newSex",label:"Amended Sex on Birth Records",supportingText:"Your sex as you want it on your birth certificate",type:"select",options:[{value:"female",label:"Female"},{value:"male",label:"Male"},{value:"X",label:"X"}]}]},{type:"section",headerText:"4. Contact Information",headerIcon:"contact_mail",fields:[{id:"address",label:"Street Address",supportingText:"Include apartment/unit number",type:"text"},{id:"city",label:"City",type:"text",value:"",supportingText:""},{id:"state",label:"State",type:"text",value:"Minnesota",supportingText:""},{id:"zip",label:"ZIP Code",type:"text",value:"",supportingText:""},{id:"county",label:"County",supportingText:"e.g. Hennepin, Ramsey, Dakota",type:"text"},{id:"phone",label:"Phone Number",supportingText:"Include area code",type:"tel"},{id:"email",label:"Email Address",supportingText:"Court will use this for updates",type:"email"}]},{type:"comment",html:`
 
                 <div class="card">
@@ -67,7 +66,7 @@ function i(e){if(typeof e=="string"){var r=e.split("-");return r.length===3?[r[1
                         </p>
 
                         <p>
-                            I won't collect or sell your data (I literally don't even know how) and you won't sue me. Sign and press the download buttons below to continue.
+                            I promise I won't collect or sell your data (I literally don't even know how) and you promise you won't sue me. Sign and press the download buttons below to continue.
                         </p>
 
 
